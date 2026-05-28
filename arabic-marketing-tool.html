@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد المحتوى التسويقي العربي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;
+    --accent:#7c5cfc;--accent2:#00d4aa;--accent3:#ff6b6b;
+    --text:#f0f0ff;--text2:#9999bb;--gold:#ffd166;
+    --glow:0 0 30px rgba(124,92,252,0.3);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;}
+  body::before{content:'';position:fixed;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(124,92,252,0.12) 0%,transparent 70%);pointer-events:none;z-index:0;}
+  body::after{content:'';position:fixed;bottom:-30%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(0,212,170,0.08) 0%,transparent 70%);pointer-events:none;z-index:0;}
+  .container{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1;}
+  .header{text-align:center;padding:40px 20px 30px;animation:fadeDown 0.6s ease;}
+  .badge{display:inline-block;background:linear-gradient(135deg,rgba(124,92,252,0.2),rgba(0,212,170,0.2));border:1px solid rgba(124,92,252,0.4);color:var(--accent2);padding:6px 18px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:16px;}
+  h1{font-family:'Tajawal',sans-serif;font-size:clamp(26px,5vw,42px);font-weight:900;background:linear-gradient(135deg,#fff 30%,var(--accent) 70%,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:10px;}
+  .header p{color:var(--text2);font-size:15px;}
+  .api-section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:24px;animation:fadeUp 0.6s ease 0.1s both;}
+  .api-section label{display:block;font-size:13px;color:var(--text2);margin-bottom:8px;font-weight:600;}
+  .api-row{display:flex;gap:10px;}
+  .api-row input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text);font-family:'Cairo',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s;}
+  .api-row input:focus{border-color:var(--accent);}
+  .api-row input::placeholder{color:var(--text2);}
+  .info-bar{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;}
+  .info-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2);}
+  .info-item b{color:var(--accent2);}
+  .tabs{display:flex;gap:8px;margin-bottom:20px;animation:fadeUp 0.6s ease 0.2s both;}
+  .tab{flex:1;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.3s;text-align:center;}
+  .tab:hover{border-color:var(--accent);color:var(--text);}
+  .tab.active{background:linear-gradient(135deg,var(--accent),#9b7bfd);border-color:var(--accent);color:white;box-shadow:var(--glow);}
+  .tab span{display:block;font-size:20px;margin-bottom:4px;}
+  .panel{display:none;animation:fadeUp 0.4s ease;}
+  .panel.active{display:block;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:20px;}
+  .card-title{font-size:16px;font-weight:700;color:var(--accent2);margin-bottom:20px;}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block;font-size:13px;color:var(--text2);margin-bottom:8px;font-weight:600;}
+  .form-group input,.form-group textarea,.form-group select{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px 16px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;resize:vertical;}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,252,0.15);}
+  .form-group input::placeholder,.form-group textarea::placeholder{color:#555577;}
+  .form-group select option{background:var(--surface2);}
+  .type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+  .type-btn{padding:12px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text2);font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:center;}
+  .type-btn:hover{border-color:var(--accent);color:var(--text);}
+  .type-btn.selected{background:rgba(124,92,252,0.15);border-color:var(--accent);color:var(--accent);}
+  .type-btn span{display:block;font-size:18px;margin-bottom:4px;}
+  .tone-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .tone-chip{padding:8px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+  .tone-chip:hover{border-color:var(--accent);color:var(--text);}
+  .tone-chip.selected{background:rgba(255,209,102,0.15);border-color:var(--gold);color:var(--gold);}
+  .generate-btn{width:100%;padding:18px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--accent),#9b7bfd,var(--accent2));background-size:200%;color:white;font-family:'Cairo',sans-serif;font-size:17px;font-weight:800;cursor:pointer;transition:all 0.3s;animation:gradientShift 3s ease infinite;}
+  .generate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,92,252,0.5);}
+  .generate-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+  .loading{display:none;text-align:center;padding:40px;}
+  .loading.show{display:block;}
+  .loader{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;}
+  .loading p{color:var(--text2);font-size:14px;animation:pulse 1.5s ease infinite;}
+  .result-section{display:none;}
+  .result-section.show{display:block;animation:fadeUp 0.4s ease;}
+  .result-card{background:var(--surface);border:1px solid rgba(124,92,252,0.3);border-radius:20px;padding:24px;margin-bottom:16px;position:relative;}
+  .result-card::before{content:'';position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px 20px 0 0;}
+  .result-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .result-label{font-size:13px;font-weight:700;color:var(--accent2);}
+  .copy-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:rgba(124,92,252,0.1);color:var(--accent);font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+  .copy-btn:hover{background:var(--accent);color:white;}
+  .copy-btn.copied{background:var(--accent2);border-color:var(--accent2);color:white;}
+  .result-text{white-space:pre-wrap;line-height:1.9;font-size:15px;color:var(--text);direction:rtl;}
+  .error-box{display:none;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:12px;padding:14px 18px;color:var(--accent3);font-size:13px;margin-top:12px;line-height:1.7;}
+  .error-box.show{display:block;}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+  @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @media(max-width:600px){.tabs{flex-direction:column}.type-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="badge">⚡ مدعوم بالذكاء الاصطناعي</div>
+    <h1>مولّد المحتوى التسويقي العربي</h1>
+    <p>رسائل واتساب + أوصاف منتجات سلة وزد + إعلانات في ثوانٍ</p>
+  </div>
+
+  <div class="api-section">
+    <label>🔑 أدخل Gemini API Key الخاص بك</label>
+    <div class="api-row">
+      <input type="password" id="apiKey" placeholder="AIzaSy..." autocomplete="off"/>
+    </div>
+    <div class="info-bar">
+      <div class="info-item"><b>✓</b> مجاني 100%</div>
+      <div class="info-item"><b>✓</b> المفتاح لا يُحفظ</div>
+      <div class="info-item"><b>✓</b> نتائج فورية</div>
+      <div class="info-item"><b>✓</b> يعمل على كل الأجهزة</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('whatsapp')"><span>💬</span>واتساب</button>
+    <button class="tab" onclick="switchTab('product')"><span>🛍️</span>منتجات</button>
+    <button class="tab" onclick="switchTab('ad')"><span>📢</span>إعلانات</button>
+  </div>
+
+  <!-- WhatsApp Panel -->
+  <div class="panel active" id="whatsapp-panel">
+    <div class="card">
+      <div class="card-title">💬 مولّد رسائل واتساب التسويقية</div>
+      <div class="form-group">
+        <label>نوع الرسالة</label>
+        <div class="type-grid">
+          <button class="type-btn selected" onclick="selectType(this,'wa','offer')"><span>🎁</span>عرض/خصم</button>
+          <button class="type-btn" onclick="selectType(this,'wa','welcome')"><span>👋</span>ترحيب</button>
+          <button class="type-btn" onclick="selectType(this,'wa','followup')"><span>🔄</span>متابعة</button>
+          <button class="type-btn" onclick="selectType(this,'wa','launch')"><span>🚀</span>إطلاق منتج</button>
+          <button class="type-btn" onclick="selectType(this,'wa','reminder')"><span>⏰</span>تذكير</button>
+          <button class="type-btn" onclick="selectType(this,'wa','loyalty')"><span>⭐</span>ولاء عملاء</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>اسم المنتج أو الخدمة *</label>
+        <input type="text" id="wa-product" placeholder="مثال: عطر ربيع، كورس تصميم، متجر ملابس..."/>
+      </div>
+      <div class="form-group">
+        <label>تفاصيل إضافية (اختياري)</label>
+        <textarea id="wa-details" rows="3" placeholder="مثال: خصم 30%، ينتهي الجمعة، شحن مجاني..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>نبرة الرسالة</label>
+        <div class="tone-row">
+          <button class="tone-chip selected" onclick="selectTone(this,'wa','friendly')">😊 ودية</button>
+          <button class="tone-chip" onclick="selectTone(this,'wa','urgent')">🔥 عاجلة</button>
+          <button class="tone-chip" onclick="selectTone(this,'wa','luxury')">💎 فاخرة</button>
+          <button class="tone-chip" onclick="selectTone(this,'wa','casual')">😎 كاجوال</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>عدد الرسائل</label>
+        <select id="wa-count">
+          <option value="1">رسالة واحدة</option>
+          <option value="3" selected>3 رسائل متنوعة</option>
+          <option value="5">5 رسائل</option>
+        </select>
+      </div>
+      <button class="generate-btn" onclick="generate('whatsapp')">⚡ توليد الرسائل الآن</button>
+    </div>
+  </div>
+
+  <!-- Product Panel -->
+  <div class="panel" id="product-panel">
+    <div class="card">
+      <div class="card-title">🛍️ كاتب وصف المنتجات — سلة | زد | أمازون</div>
+      <div class="form-group">
+        <label>اسم المنتج *</label>
+        <input type="text" id="prod-name" placeholder="مثال: حقيبة جلد، كريم ترطيب، سماعة لاسلكية..."/>
+      </div>
+      <div class="form-group">
+        <label>المنصة</label>
+        <select id="prod-platform">
+          <option value="سلة">🟢 سلة (Salla)</option>
+          <option value="زد">🔵 زد (Zid)</option>
+          <option value="أمازون السعودية">🟠 أمازون السعودية</option>
+          <option value="نون">🟡 نون</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>مميزات المنتج</label>
+        <textarea id="prod-features" rows="3" placeholder="مثال: جلد طبيعي، 5 ألوان، ضمان سنة..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>الفئة المستهدفة</label>
+        <input type="text" id="prod-audience" placeholder="مثال: نساء 25-40، رجال أعمال، طلاب..."/>
+      </div>
+      <div class="form-group">
+        <label>نبرة الوصف</label>
+        <div class="tone-row">
+          <button class="tone-chip selected" onclick="selectTone(this,'prod','persuasive')">💪 مقنع</button>
+          <button class="tone-chip" onclick="selectTone(this,'prod','luxury')">💎 فاخر</button>
+          <button class="tone-chip" onclick="selectTone(this,'prod','technical')">🔧 تقني</button>
+          <button class="tone-chip" onclick="selectTone(this,'prod','simple')">✨ بسيط</button>
+        </div>
+      </div>
+      <button class="generate-btn" onclick="generate('product')">⚡ توليد وصف المنتج الآن</button>
+    </div>
+  </div>
+
+  <!-- Ad Panel -->
+  <div class="panel" id="ad-panel">
+    <div class="card">
+      <div class="card-title">📢 مولّد الإعلانات المدفوعة</div>
+      <div class="form-group">
+        <label>منصة الإعلان</label>
+        <div class="type-grid">
+          <button class="type-btn selected" onclick="selectType(this,'ad','ميتا/انستغرام')"><span>📘</span>ميتا/انستغرام</button>
+          <button class="type-btn" onclick="selectType(this,'ad','تيك توك')"><span>🎵</span>تيك توك</button>
+          <button class="type-btn" onclick="selectType(this,'ad','جوجل')"><span>🔍</span>جوجل</button>
+          <button class="type-btn" onclick="selectType(this,'ad','سناب شات')"><span>👻</span>سناب شات</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>المنتج أو الخدمة *</label>
+        <input type="text" id="ad-product" placeholder="مثال: دورة تصميم، عطر، خدمة توصيل..."/>
+      </div>
+      <div class="form-group">
+        <label>الهدف من الإعلان</label>
+        <select id="ad-goal">
+          <option value="زيادة المبيعات">💰 زيادة المبيعات</option>
+          <option value="التعريف بالعلامة">📣 التعريف بالعلامة</option>
+          <option value="جمع بيانات عملاء">📋 جمع بيانات عملاء</option>
+          <option value="زيادة الزيارات">🌐 زيادة الزيارات</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>الميزة التنافسية</label>
+        <input type="text" id="ad-advantage" placeholder="مثال: الأرخص، جودة عالية، شحن مجاني..."/>
+      </div>
+      <button class="generate-btn" onclick="generate('ad')">⚡ توليد الإعلان الآن</button>
+    </div>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="loader"></div>
+    <p>🤖 الذكاء الاصطناعي يكتب محتواك...</p>
+  </div>
+  <div class="error-box" id="error-box"></div>
+  <div class="result-section" id="result-section">
+    <div id="results-grid"></div>
+  </div>
+
+</div>
+<script>
+const S = {
+  wa: { type:'offer', tone:'friendly' },
+  prod: { tone:'persuasive' },
+  ad: { type:'ميتا/انستغرام' }
+};
+
+function switchTab(t){
+  ['whatsapp','product','ad'].forEach((x,i)=>{
+    document.querySelectorAll('.tab')[i].classList.toggle('active',x===t);
+    document.getElementById(x+'-panel').classList.toggle('active',x===t);
+  });
+  hide();
+}
+
+function selectType(btn,k,v){
+  btn.closest('.type-grid').querySelectorAll('.type-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  S[k].type=v;
+}
+
+function selectTone(btn,k,v){
+  btn.closest('.tone-row').querySelectorAll('.tone-chip').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  S[k].tone=v;
+}
+
+function hide(){
+  document.getElementById('result-section').classList.remove('show');
+  document.getElementById('error-box').classList.remove('show');
+}
+
+function setLoading(on){
+  document.getElementById('loading').classList.toggle('show',on);
+  document.querySelectorAll('.generate-btn').forEach(b=>b.disabled=on);
+}
+
+function err(msg){
+  const el=document.getElementById('error-box');
+  el.innerHTML=msg;
+  el.classList.add('show');
+  setLoading(false);
+}
+
+function prompt(type){
+  const toneWa={friendly:'ودية ومحببة',urgent:'عاجلة ومحفزة',luxury:'فاخرة وراقية',casual:'كاجوال وشبابية'};
+  const toneProd={persuasive:'مقنع يحفز الشراء',luxury:'فاخر وحصري',technical:'تقني ومفصل',simple:'بسيط وواضح'};
+  const typeWa={offer:'عرض أو خصم',welcome:'ترحيب بعميل جديد',followup:'متابعة عميل',launch:'إطلاق منتج',reminder:'تذكير',loyalty:'مكافأة ولاء'};
+
+  if(type==='whatsapp'){
+    const p=document.getElementById('wa-product').value.trim();
+    const d=document.getElementById('wa-details').value.trim();
+    const c=document.getElementById('wa-count').value;
+    return `أنت خبير تسويق عربي. اكتب ${c} رسالة واتساب تسويقية باللغة العربية البسيطة.
+نوع الرسالة: ${typeWa[S.wa.type]}
+المنتج: ${p}
+تفاصيل: ${d||'لا يوجد'}
+النبرة: ${toneWa[S.wa.tone]}
+الشروط: كل رسالة أقل من 150 كلمة، استخدم إيموجي، أضف call-to-action، افصل بين الرسائل بـ ---
+اكتب مباشرة بدون مقدمات.`;
+  }
+  if(type==='product'){
+    const n=document.getElementById('prod-name').value.trim();
+    const pl=document.getElementById('prod-platform').value;
+    const f=document.getElementById('prod-features').value.trim();
+    const a=document.getElementById('prod-audience').value.trim();
+    return `أنت خبير محتوى تجارة إلكترونية. اكتب وصف منتج احترافي لمنصة ${pl}.
+المنتج: ${n}
+المميزات: ${f||'منتج جودة عالية'}
+الجمهور: ${a||'عام'}
+الأسلوب: ${toneProd[S.prod.tone]}
+اكتب: 1)عنوان جذاب 2)وصف قصير 50 كلمة 3)وصف تفصيلي 120 كلمة مع إيموجي 4)نقاط مميزات 5 نقاط 5)كلمات SEO
+باللغة العربية مباشرة.`;
+  }
+  if(type==='ad'){
+    const p=document.getElementById('ad-product').value.trim();
+    const g=document.getElementById('ad-goal').value;
+    const adv=document.getElementById('ad-advantage').value.trim();
+    return `أنت خبير إعلانات رقمية. اكتب إعلان احترافي لمنصة ${S.ad.type}.
+المنتج: ${p}
+الهدف: ${g}
+الميزة: ${adv||'جودة عالية'}
+اكتب: 1)Hook جذاب 10 كلمات 2)نص رئيسي 80 كلمة مع إيموجي 3)نص زر CTA 4)5 هاشتاقات عربية 5)نسخة موبايل مختصرة 40 كلمة
+باللغة العربية للسوق الخليجي.`;
+  }
+}
+
+async function generate(type){
+  const key=document.getElementById('apiKey').value.trim();
+  if(!key){err('❌ أدخل Gemini API Key أولاً');return;}
+
+  const reqField = type==='whatsapp'?'wa-product':type==='product'?'prod-name':'ad-product';
+  if(!document.getElementById(reqField).value.trim()){
+    err('❌ من فضلك أدخل اسم المنتج أو الخدمة');return;
+  }
+
+  hide(); setLoading(true);
+
+  const body=JSON.stringify({
+    contents:[{parts:[{text:prompt(type)}]}],
+    generationConfig:{temperature:0.85,maxOutputTokens:2048}
+  });
+
+  // Try multiple approaches for cross-platform compatibility
+  let text=null;
+  let lastErr='';
+
+  // Approach 1: fetch with no-cors workaround via standard fetch
+  try{
+    const url=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`;
+    const res=await fetch(url,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body
+    });
+    const data=await res.json();
+    if(data.error) throw new Error(data.error.message);
+    text=data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if(!text) throw new Error('لا يوجد نتيجة');
+  }catch(e){
+    lastErr=e.message;
+    // Approach 2: XMLHttpRequest
+    try{
+      text=await new Promise((res,rej)=>{
+        const xhr=new XMLHttpRequest();
+        const url=`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`;
+        xhr.open('POST',url,true);
+        xhr.setRequestHeader('Content-Type','application/json');
+        xhr.onload=()=>{
+          try{
+            const d=JSON.parse(xhr.responseText);
+            if(d.error) rej(new Error(d.error.message));
+            else res(d.candidates?.[0]?.content?.parts?.[0]?.text||'');
+          }catch(ex){rej(ex);}
+        };
+        xhr.onerror=()=>rej(new Error('network error'));
+        xhr.send(body);
+      });
+    }catch(e2){
+      lastErr=e2.message;
+      text=null;
+    }
+  }
+
+  setLoading(false);
+
+  if(!text){
+    err(`❌ خطأ في الاتصال: ${lastErr}<br><br>
+💡 <b>الحلول المقترحة:</b><br>
+1️⃣ تأكد أن الـ API Key صحيح (ابدأ بـ AIzaSy...)<br>
+2️⃣ افتح الملف في <b>متصفح Chrome</b> وليس أي متصفح آخر<br>
+3️⃣ تأكد من اتصالك بالإنترنت<br>
+4️⃣ تأكد أن الـ API Key مفعّل في <a href="https://aistudio.google.com" target="_blank" style="color:var(--accent2)">aistudio.google.com</a>`);
+    return;
+  }
+
+  const labels={whatsapp:'💬 رسالة واتساب',product:'🛍️ وصف المنتج',ad:'📢 نص الإعلان'};
+  const grid=document.getElementById('results-grid');
+  grid.innerHTML='';
+
+  const parts=text.split(/\n---+\n/).filter(p=>p.trim());
+  (parts.length>1?parts:[text]).forEach((part,i)=>{
+    const card=document.createElement('div');
+    card.className='result-card';
+    const label=parts.length>1?`${labels[type]} ${i+1}`:labels[type];
+    card.innerHTML=`
+      <div class="result-header">
+        <div class="result-label">${label}</div>
+        <button class="copy-btn">📋 نسخ</button>
+      </div>
+      <div class="result-text">${part.trim()}</div>`;
+    const btn=card.querySelector('.copy-btn');
+    const txtEl=card.querySelector('.result-text');
+    btn.onclick=()=>{
+      navigator.clipboard.writeText(txtEl.innerText).then(()=>{
+        btn.textContent='✅ تم النسخ!';btn.classList.add('copied');
+        setTimeout(()=>{btn.textContent='📋 نسخ';btn.classList.remove('copied');},2000);
+      }).catch(()=>{
+        // Fallback for mobile
+        const range=document.createRange();
+        range.selectNode(txtEl);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        btn.textContent='✅ تم النسخ!';btn.classList.add('copied');
+        setTimeout(()=>{btn.textContent='📋 نسخ';btn.classList.remove('copied');},2000);
+      });
+    };
+    grid.appendChild(card);
+  });
+
+  document.getElementById('result-section').classList.add('show');
+  document.getElementById('result-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
